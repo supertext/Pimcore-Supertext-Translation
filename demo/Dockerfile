@@ -2,7 +2,7 @@
 #   docker build -f demo/Dockerfile -t supertext-pimcore-demo .
 # One container runs Apache (Pimcore + Studio), the Messenger worker and a Mercure hub.
 # MySQL/MariaDB and OpenSearch are separate services (see demo/.env.example).
-FROM public.ecr.aws/docker/library/php:8.4-apache@sha256:95c1a1dfaaffef4bcfee563838c50620457a3c00196c4bf5ddb66934d707fea2
+FROM mirror.gcr.io/library/php:8.4-apache@sha256:95c1a1dfaaffef4bcfee563838c50620457a3c00196c4bf5ddb66934d707fea2
 
 ADD --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/releases/download/2.13.4/install-php-extensions /usr/local/bin/
 RUN install-php-extensions pdo_mysql mysqli intl gd zip bcmath exif opcache imagick \
@@ -12,7 +12,7 @@ RUN install-php-extensions pdo_mysql mysqli intl gd zip bcmath exif opcache imag
  && a2enmod mpm_prefork rewrite headers proxy proxy_http \
  && printf 'memory_limit=512M\nmax_execution_time=600\nupload_max_filesize=32M\npost_max_size=32M\nopcache.memory_consumption=256\nopcache.max_accelerated_files=50000\n' > /usr/local/etc/php/conf.d/pimcore.ini
 
-COPY --from=public.ecr.aws/docker/library/composer:2 /usr/bin/composer /usr/bin/composer
+COPY --from=mirror.gcr.io/library/composer:2 /usr/bin/composer /usr/bin/composer
 # Mercure hub (live updates in Pimcore Studio), proxied by Apache under /.well-known/mercure.
 COPY --from=docker.io/dunglas/mercure:v0.21 /usr/bin/caddy /usr/local/bin/mercure
 COPY --from=docker.io/dunglas/mercure:v0.21 /etc/caddy/Caddyfile /etc/mercure/Caddyfile
