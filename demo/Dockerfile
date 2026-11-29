@@ -37,4 +37,5 @@ RUN rm -f .env.local && COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --n
 
 ENV APP_ENV=prod APP_DEBUG=0 PORT=8080
 EXPOSE 8080
+# nosemgrep: missing-user -- demo image: Apache starts as root to bind the port and runs PHP as www-data
 CMD ["/app/demo/docker/entrypoint.sh"]

@@ -24,6 +24,7 @@ const buildPath = path.resolve(buildRoot, buildId);
 if (fs.existsSync(buildRoot)) {
   fs.readdirSync(buildRoot, { withFileTypes: true }).forEach((entry) => {
     if (entry.isDirectory() && entry.name !== buildId) {
+      // nosemgrep: path-join-resolve-traversal -- entry names come from readdirSync of the build folder, not from input
       fs.rmSync(path.resolve(buildRoot, entry.name), { recursive: true, force: true });
     }
   })
