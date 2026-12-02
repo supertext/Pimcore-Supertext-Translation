@@ -20,13 +20,13 @@
       "api": ""
     },
     "globalName": "supertext_translation_bundle",
-    "pluginVersion": "2.9.3",
-    "publicPath": "/bundles/supertexttranslation/build/7eea6365702b/"
+    "pluginVersion": "2.9.5",
+    "publicPath": "/bundles/supertexttranslation/build/25a894c4972f/"
   },
   "shared": [
     {
       "singleton": true,
-      "requiredVersion": "^18.3.1",
+      "requiredVersion": false,
       "shareScope": "default",
       "eager": true,
       "name": "react",

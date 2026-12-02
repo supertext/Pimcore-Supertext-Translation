@@ -9,21 +9,22 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
-    "@pimcore/studio-ui-bundle": "~2026.3.7",
+    "@pimcore/studio-ui-bundle": "^2026.3.8",
     "react": "18.3.x",
     "react-dom": "18.3.x"
   },
   "devDependencies": {
-    "@module-federation/rsbuild-plugin": "^2.9.3",
+    "@module-federation/rsbuild-plugin": "^2.9.5",
     "@rsbuild/core": "^1.7.6",
     "@rsbuild/plugin-react": "^1.4.6",
-    "@types/react": "18.3.x",
+    "@types/react": "~18.3.32",
     "@types/react-dom": "18.3.x",
     "typescript": "^7.0.2"
   },
   "overrides": {
     "adm-zip": "^0.6.1",
     "uuid": "^11.1.1",
-    "i18next": "^26.3.4"
+    "i18next": "^26.3.4",
+    "ws": "^8.23.1"
   }
 }
