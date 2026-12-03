@@ -314,10 +314,13 @@ final class SupertextController extends AbstractApiController
     }
 
     #[Route('/supertext/settings/test', name: 'supertext_translation_test', methods: ['POST'])]
-    public function test(): JsonResponse
+    public function test(Request $request): JsonResponse
     {
         if (!$this->user()->isAdmin()) {
             return $this->error('Only administrators can test the connection.', 403);
+        }
+        if ($request->headers->get('X-Supertext-Request') !== '1') {
+            return $this->error('Missing X-Supertext-Request header.', 400);
         }
         // The SDK's key check (cost-free GET features), stored and reported like every other check.
         // Always 200 for administrators: the check's status says how it went.
