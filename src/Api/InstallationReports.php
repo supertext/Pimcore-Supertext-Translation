@@ -20,7 +20,7 @@ use Supertext\PimcoreTranslationBundle\Sdk\V1\Client;
 use Supertext\PimcoreTranslationBundle\Sdk\V1\Protocol;
 
 /**
- * The bundle's side of the Supertext Commando Center (Commando-Center-Supertext-Translation →
+ * The bundle's side of the Supertext Commando Center (PluginHealth-Supertext-Translation →
  * docs/DEVELOPER.md → Report protocol): version reports, the automatic API key check and the ping
  * answer. The protocol is Supertext Plugin Health's InstallationReporter (bundled in
  * lib/supertext-plugin-health); the key check is the Supertext SDK's Client::checkApiKey(). This class
