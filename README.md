@@ -1,5 +1,7 @@
 # Supertext Translation for Pimcore
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17909/badge)](https://www.bestpractices.dev/projects/17909)
+
 Translate Pimcore documents and data objects into your other languages with **Supertext AI**, right in Pimcore Studio.
 
 ![Demo: an English page in Pimcore Studio is translated with Supertext into German and French, then the German page is opened](docs/images/demo.gif)
@@ -60,6 +62,8 @@ See [CHANGELOG.md](CHANGELOG.md) and the [roadmap](docs/DEVELOPER.md#known-limit
 ## Support
 
 Questions, problems or ideas? Use the [Supertext support form](https://integrations.supertext.com/en/support?platform=pimcore): describe what happened and you get an answer by email, in your language. Requests are tracked as issues in this repository, without your name and email address. Developers are welcome to open issues and pull requests here directly. Security issues: see [SECURITY.md](SECURITY.md).
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
