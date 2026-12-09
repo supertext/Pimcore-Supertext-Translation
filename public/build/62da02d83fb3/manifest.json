@@ -1,0 +1,37 @@
+{
+  "allFiles": [
+    "/bundles/supertexttranslation/build/62da02d83fb3/static/js/main.f285d1df.js",
+    "/bundles/supertexttranslation/build/62da02d83fb3/static/js/remoteEntry.js",
+    "/bundles/supertexttranslation/build/62da02d83fb3/static/js/async/__federation_expose_default_export.2a5f3457.js",
+    "/bundles/supertexttranslation/build/62da02d83fb3/static/js/237.30497fec.js",
+    "/bundles/supertexttranslation/build/62da02d83fb3/mf-stats.json",
+    "/bundles/supertexttranslation/build/62da02d83fb3/mf-manifest.json",
+    "/bundles/supertexttranslation/build/62da02d83fb3/main.html"
+  ],
+  "entries": {
+    "main": {
+      "html": [
+        "/bundles/supertexttranslation/build/62da02d83fb3/main.html"
+      ],
+      "initial": {
+        "js": [
+          "/bundles/supertexttranslation/build/62da02d83fb3/static/js/237.30497fec.js",
+          "/bundles/supertexttranslation/build/62da02d83fb3/static/js/main.f285d1df.js"
+        ]
+      }
+    },
+    "supertext_translation_bundle": {
+      "initial": {
+        "js": [
+          "/bundles/supertexttranslation/build/62da02d83fb3/static/js/remoteEntry.js"
+        ]
+      },
+      "async": {
+        "js": [
+          "/bundles/supertexttranslation/build/62da02d83fb3/static/js/async/__federation_expose_default_export.2a5f3457.js"
+        ]
+      }
+    }
+  },
+  "integrity": {}
+}

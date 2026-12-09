@@ -14,7 +14,7 @@
     "react-dom": "18.3.x"
   },
   "devDependencies": {
-    "@module-federation/rsbuild-plugin": "^2.9.5",
+    "@module-federation/rsbuild-plugin": "^2.9.7",
     "@rsbuild/core": "^1.7.6",
     "@rsbuild/plugin-react": "^1.4.6",
     "@types/react": "~18.3.32",

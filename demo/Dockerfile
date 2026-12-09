@@ -14,8 +14,8 @@ RUN install-php-extensions pdo_mysql mysqli intl gd zip bcmath exif opcache imag
 
 COPY --from=mirror.gcr.io/library/composer:2 /usr/bin/composer /usr/bin/composer
 # Mercure hub (live updates in Pimcore Studio), proxied by Apache under /.well-known/mercure.
-COPY --from=docker.io/dunglas/mercure:v0.21 /usr/bin/caddy /usr/local/bin/mercure
-COPY --from=docker.io/dunglas/mercure:v0.21 /etc/caddy/Caddyfile /etc/mercure/Caddyfile
+COPY --from=docker.io/dunglas/mercure:v0.24 /usr/bin/caddy /usr/local/bin/mercure
+COPY --from=docker.io/dunglas/mercure:v0.24 /etc/caddy/Caddyfile /etc/mercure/Caddyfile
 COPY demo/docker/apache.conf /etc/apache2/sites-available/000-default.conf
 
 # The bundle goes to demo/module, which the demo project installs through a path repository.
