@@ -344,10 +344,12 @@ Dependabot (`.github/dependabot.yml`) opens weekly pull requests: minor and patc
 
 `.github/workflows/dependabot-merge.yml` merges a minor or patch package update by itself once every other check on its pull request has passed (it waits up to 85 minutes and leaves the pull request alone if a check fails). GitHub Actions updates and majors stay for a person: the workflow's built-in token can't merge changes to workflow files, and a major needs a decision. Merges by the workflow don't start CI on `main`; the weekly health check looks at `main`.
 
-The Studio plugin's build tooling (`assets/`) follows what Pimcore Studio itself uses: Module Federation 2 (`@module-federation/rsbuild-plugin` 2, like Studio's `@module-federation/enhanced` 2), Rsbuild 1 and React 18.3. `assets/package.json` overrides `adm-zip` (^0.6.1), `uuid` (^11.1.1), `i18next` (^26.3.4) and `ws` (^8.23.1, via Module Federation's `dts-plugin`), which `@pimcore/studio-ui-bundle` 2026.3 and Module Federation pull in at vulnerable versions; they are only used by the build (`npm audit` is clean). Major updates the plugin can't take are ignored in `.github/dependabot.yml`:
+The Studio plugin's build tooling (`assets/`) follows what Pimcore Studio itself uses: Module Federation 2 (`@module-federation/rsbuild-plugin` 2, like Studio's `@module-federation/enhanced` 2), Rsbuild 1 and React 18.3. `assets/package.json` overrides `adm-zip` (^0.6.1), `uuid` (^11.1.1), `i18next` (^26.3.4) and `ws` (^8.23.1, via Module Federation's `dts-plugin`), which `@pimcore/studio-ui-bundle` 2026.4 and Module Federation pull in at vulnerable versions; they are only used by the build (`npm audit` is clean). Major updates the plugin can't take are ignored in `.github/dependabot.yml`:
 
-- `react`, `react-dom`, `@types/react`, `@types/react-dom` >=19: Pimcore Studio 2026.3 shares React 18.3 with the plugin through Module Federation (`@pimcore/studio-ui-bundle` depends on `react` 18.3.x), so the plugin must build against the host's React.
-- `@rsbuild/core`, `@rsbuild/plugin-react` >=2: Studio 2026.3's build plugins (`pluginGenerateEntrypoints`, `pluginWriteBuildId`) are made for Rsbuild 1 (Studio builds with Rsbuild 1 too).
+- `react`, `react-dom`, `@types/react`, `@types/react-dom` >=19: Pimcore Studio 2026.4 shares React 18.3 with the plugin through Module Federation (`@pimcore/studio-ui-bundle` depends on `react` 18.3.x), so the plugin must build against the host's React.
+- `@rsbuild/core`, `@rsbuild/plugin-react` >=2: Studio 2026.4's build plugins (`pluginGenerateEntrypoints`, `pluginWriteBuildId`) are made for Rsbuild 1 (Studio builds with Rsbuild 1 too).
+
+The demo's Mercure hub (`demo/Dockerfile`, `dunglas/mercure`) stays on 0.x: Mercure 1 changes the subscribe parameter and the token format, and Pimcore Studio's client still speaks 0.x. Dependabot doesn't watch it (it's a `COPY --from` image).
 
 Remove a rule when a new Studio version moves to React 19 or Rsbuild 2 (check `npm view @pimcore/studio-ui-bundle dependencies devDependencies`); remove the overrides when Studio requires fixed versions.
 
@@ -377,7 +379,7 @@ Submitting the package to Packagist is planned.
 - Translation runs inside the editor's request (one language after the other, up to `timeout` each). Planned: a queued job (Generic Execution Engine) and a batch action for several elements.
 - Data objects: localized fields at the top level only; field collections, object bricks, blocks and classification stores are not translated yet. Asset metadata and shared translations (*Translations*) are not covered.
 - Documents: renderlet, snippet and relation editables are copied, not translated.
-- Pimcore Studio 2026.3 only opens data objects for users with the *Classes* permission.
+- Pimcore Studio 2026.4 only opens data objects for users with the *Classes* permission.
 - Export for translation: one element per file (no export of several elements into one file yet); no console commands for translation files.
 - Not on Packagist yet.
 - Human (professional) translation orders are not supported yet (the WordPress plugin has them).

@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## Unreleased
 
+### Changed
+
+- Added: support for Pimcore 2026.4 (the demo and CI run it).
+- Removed: support for Pimcore 2026.3 (end of life since 2026-12-15, when 2026.4 came out); the bundle now requires Pimcore and Studio 2026.4.
+
 ### Security
 
 - Translating a data object (with the API or by importing a file) now needs *Save* on the object, as in Pimcore's own editor. Before, the object's language restrictions (`lEdit`) were checked but not *Save*, so a user who could only view an object could add a translated version.

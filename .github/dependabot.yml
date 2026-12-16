@@ -30,7 +30,7 @@ updates:
         versions: [">=19"]
       - dependency-name: "@types/react-dom"
         versions: [">=19"]
-      # Studio 2026.3's build plugins (pluginGenerateEntrypoints, pluginWriteBuildId) are made for Rsbuild 1.
+      # Studio 2026.4's build plugins (pluginGenerateEntrypoints, pluginWriteBuildId) are made for Rsbuild 1.
       - dependency-name: "@rsbuild/core"
         versions: [">=2"]
       - dependency-name: "@rsbuild/plugin-react"

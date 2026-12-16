@@ -4,7 +4,7 @@ For administrators and developers who install and set up the bundle. Editors fin
 
 ## Requirements
 
-- Pimcore 2026.3 or later with **Pimcore Studio** (`pimcore/studio-backend-bundle` and `pimcore/studio-ui-bundle`; 2026.1 and 2026.2 reached end of life with the next platform version). The classic admin interface (`admin-ui-classic-bundle`) is not supported.
+- Pimcore 2026.4 or later with **Pimcore Studio** (`pimcore/studio-backend-bundle` and `pimcore/studio-ui-bundle`; community support for a platform version ends when the next one comes out, for 2026.3 on 15 December 2026). The classic admin interface (`admin-ui-classic-bundle`) is not supported.
 - PHP 8.4 or 8.5
 - At least two languages in Pimcore's system settings (see [Languages](#languages))
 - A Supertext account with an API key: [create an account or log in](https://www.supertext.com/person/en/account/signin), then [generate the key](https://www.supertext.com/en/integrations/api) (see [API key](#api-key))
@@ -157,7 +157,7 @@ In **System → User & Roles**, give editors' roles (or users):
 
 - the permission **Translate with Supertext**,
 - **Documents** and/or **Objects**, and workspaces that let them view the source and save (documents: also create) in the target location,
-- for data objects in Pimcore Studio 2026.3 also **Classes**: Studio only opens data objects for users with this permission.
+- for data objects in Pimcore Studio (seen since 2026.3) also **Classes**: Studio only opens data objects for users with this permission.
 
 ![The role "Editors" in Pimcore Studio: the permissions Documents, Objects, Notes & Events, Classes and Translate with Supertext](images/role-permission.png)
 
@@ -240,7 +240,7 @@ bin/console supertext:check
 | Problem | Solution |
 | --- | --- |
 | No **Translate with Supertext** button | The user needs the permission *Translate with Supertext*. After installing or updating, run `bin/console assets:install public` and `bin/console cache:clear`, then reload Studio. The button is only in Pimcore Studio, not in the classic admin interface. |
-| Opening a data object says *You do not have permission to perform this action on this element* | Pimcore Studio 2026.3 requires the **Classes** permission to open data objects. |
+| Opening a data object says *You do not have permission to perform this action on this element* | Pimcore Studio requires the **Classes** permission to open data objects. |
 | *Supertext is not set up yet* / *No Supertext API key is configured* | Set `SUPERTEXT_API_KEY` (see [API key](#api-key)) and clear the cache. |
 | *Authentication failed. Please check the Supertext API key.* | The key is wrong or was revoked. Generate a new one at supertext.com → Integrations → API. |
 | *Supertext rejected the API key* (Supertext status, `supertext:check`) | The key is wrong or revoked. Check that the whole key was copied into `SUPERTEXT_API_KEY`, or generate a new one at <https://www.supertext.com/en/integrations/api> (Admin role required). No Supertext account yet? Create one at <https://www.supertext.com/person/en/account/signin>. Then run `bin/console supertext:check`. |
