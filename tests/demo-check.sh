@@ -52,7 +52,7 @@ grep -qF 'en → en-GB' /tmp/check.log
 
 # Commando Center: the public ping (no login), and an "installed" report after a back-end request.
 ping=$(curl -s -w ' %{http_code}' "$B/supertext/ping?challenge=ci-challenge-0123456789")
-test "$ping" = '{"ok":true,"plugin":"Pimcore-Supertext-Translation","challenge":"ci-challenge-0123456789"} 200'
+test "$ping" = '{"ok":true,"plugin":"pimcore-supertext-translation","challenge":"ci-challenge-0123456789"} 200'
 test "$(curl -s -o /dev/null -w '%{http_code}' "$B/supertext/ping?challenge=x")" = 400
 jar=$(mktemp)
 curl -sf -c "$jar" -b "$jar" -H 'Content-Type: application/json' \

@@ -33,6 +33,8 @@ final class InstallationReports
 {
     /** The GitHub repository name (the center reads the latest release from it). */
     public const PLUGIN_NAME = 'Pimcore-Supertext-Translation';
+    /** The plugin's slug for Supertext Plugin Health: its GitHub repository name in lower case (integrations-demo-assets → DEMOS.md). */
+    public const PLUGIN_SLUG = 'pimcore-supertext-translation';
 
     public const SYSTEM_NAME = 'Pimcore';
 
@@ -88,7 +90,7 @@ final class InstallationReports
     /** The answer of the public ping route: status, headers and body exactly as Plugin Health gives them. */
     public function ping(mixed $challenge): PingResponse
     {
-        return InstallationReporter::pingResponse(\is_string($challenge) ? $challenge : null, self::PLUGIN_NAME, $this->enabled);
+        return InstallationReporter::pingResponse(\is_string($challenge) ? $challenge : null, self::PLUGIN_SLUG, $this->enabled);
     }
 
     /** @param (callable(): list<array{code: string, supertext: ?string}>)|null $languages the language mapping (sendConfiguration only) */
@@ -97,7 +99,7 @@ final class InstallationReports
         return new InstallationReporter(
             enabled: $this->enabled,
             siteUrl: rtrim($siteUrl, '/'),
-            pluginName: self::PLUGIN_NAME,
+            pluginName: self::PLUGIN_SLUG,
             pluginVersion: $this->pluginVersion,
             systemName: self::SYSTEM_NAME,
             keyChecker: new CallableKeyChecker(

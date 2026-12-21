@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- Version reports and the ping answer name the plugin by its slug, `pimcore-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Pimcore-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 - Added: support for Pimcore 2026.4 (the demo and CI run it).
 - Removed: support for Pimcore 2026.3 (end of life since 2026-12-15, when 2026.4 came out); the bundle now requires Pimcore and Studio 2026.4.
 

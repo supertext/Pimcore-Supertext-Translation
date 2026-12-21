@@ -88,7 +88,7 @@ final class InstallationReportsTest extends TestCase
         $report = $this->reportsSent()[0];
         self::assertSame('installed', $report['event']);
         self::assertSame(self::SITE, $report['site_url']);
-        self::assertSame(['name' => 'Pimcore-Supertext-Translation', 'version' => '1.2.0'], $report['plugin']);
+        self::assertSame(['name' => 'pimcore-supertext-translation', 'version' => '1.2.0'], $report['plugin']);
         self::assertSame(['name' => 'Pimcore', 'version' => '2026.3.1'], $report['system']);
         self::assertSame('PHP', $report['runtime']['name']);
         self::assertSame(Supertext::SDK_VERSION, $report['sdk_version']);
@@ -247,7 +247,7 @@ final class InstallationReportsTest extends TestCase
         $ping = $this->reports()->ping('abcdefghijklmnop_-12');
         self::assertSame(200, $ping->status);
         self::assertSame('no-store', $ping->headers['Cache-Control']);
-        self::assertSame(['ok' => true, 'plugin' => 'Pimcore-Supertext-Translation', 'challenge' => 'abcdefghijklmnop_-12'], json_decode($ping->body, true));
+        self::assertSame(['ok' => true, 'plugin' => 'pimcore-supertext-translation', 'challenge' => 'abcdefghijklmnop_-12'], json_decode($ping->body, true));
 
         self::assertSame(400, $this->reports()->ping('short')->status);
         self::assertSame(400, $this->reports()->ping(['array'])->status);
