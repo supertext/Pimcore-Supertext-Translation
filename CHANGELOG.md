@@ -9,6 +9,8 @@ All notable changes to this project are documented here. The format follows [Kee
 - Version reports and the ping answer name the plugin by its slug, `pimcore-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Pimcore-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 - Added: support for Pimcore 2026.4 (the demo and CI run it).
 - Removed: support for Pimcore 2026.3 (end of life since 2026-12-15, when 2026.4 came out); the bundle now requires Pimcore and Studio 2026.4.
+- Changed: the bundled Supertext SDK is 0.8.3 (was 0.7.0): HTML translation files whose links or images keep exactly the source's address import cleanly, and the SDK now also contains Supertext's platform API (v2), which the bundle doesn't use yet.
+- Changed: the demo runs on PHP 8.5 (was 8.4); the bundle still supports PHP 8.4 and 8.5. The Studio plugin is built with TypeScript 7.1 (was 7.0).
 
 ### Security
 

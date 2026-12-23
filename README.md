@@ -40,7 +40,7 @@ Details: [user guide](docs/USER_GUIDE.md#export-for-translation-and-import-the-t
 | [User guide](docs/USER_GUIDE.md) | Editors: translating pages and data objects, reviewing, overwriting, what gets translated |
 | [Developer guide](docs/DEVELOPER.md) | Architecture, API protocol, local development, tests, demo deployment, releases |
 
-Quick start (Pimcore 2026 with Pimcore Studio, PHP 8.4):
+Quick start (Pimcore 2026 with Pimcore Studio, PHP 8.5):
 
 ```bash
 composer config repositories.supertext vcs https://github.com/Supertext/Pimcore-Supertext-Translation

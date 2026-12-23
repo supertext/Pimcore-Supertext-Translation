@@ -17,9 +17,9 @@
     "@module-federation/rsbuild-plugin": "^2.9.7",
     "@rsbuild/core": "^1.7.6",
     "@rsbuild/plugin-react": "^1.4.6",
-    "@types/react": "~18.3.32",
+    "@types/react": "~18.3.33",
     "@types/react-dom": "18.3.x",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "overrides": {
     "adm-zip": "^0.6.1",

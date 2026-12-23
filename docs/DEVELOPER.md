@@ -16,7 +16,7 @@ A Symfony bundle (`Supertext\PimcoreTranslationBundle`) with a Pimcore Studio UI
 | `src/LanguageStore.php` | The settings screen's language mapping in Pimcore's settings store (`settings_store`, scope `supertext_translation`, id `languages`, JSON `{<language>: {code, politeness, review}}`) |
 | `src/Reporting/Reporting.php` | The Pimcore side of the Commando Center: state in the settings store, site URL, Pimcore version, runs reporter actions after the response (`kernel.terminate`, `console.terminate`) |
 | `src/Ping/PingController.php` | The public `GET /supertext/ping` (outside Studio's prefix and firewall) |
-| `lib/supertext-sdk/` | Bundled copy of the Supertext PHP SDK, namespace `Supertext\PimcoreTranslationBundle\Sdk` (API version 1 in `…\Sdk\V1`; see *Supertext SDK*) |
+| `lib/supertext-sdk/` | Bundled copy of the Supertext PHP SDK, namespace `Supertext\PimcoreTranslationBundle\Sdk` (API version 1 in `…\Sdk\V1`, the platform API in `…\Sdk\V2`, unused so far; see *Supertext SDK*) |
 | `lib/supertext-plugin-health/` | Bundled copy of Supertext Plugin Health (PHP), namespace `Supertext\PimcoreTranslationBundle\PluginHealth` (see *Supertext Plugin Health*) |
 | `src/Service/SegmentTranslator.php` | Sends a set of texts for one language pair, in chunks below the API's size limit |
 | `src/Service/DocumentTranslator.php` | Documents: texts of a page, creating or updating its linked translation |
@@ -85,7 +85,7 @@ Each text is one `<div data-st-id="n">` element in the document, so it is transl
 
 ## Supertext SDK
 
-The protocol above, the retries, the language list and the `data-st-id` document come from the official Supertext PHP SDK ([Supertext/Supertext-API-SDK-Guide](https://github.com/Supertext/Supertext-API-SDK-Guide)). The bundle ships a copy in `lib/supertext-sdk/` with its namespace changed from `Supertext\Sdk` to `Supertext\PimcoreTranslationBundle\Sdk` (Composer autoloads it from the bundle's `composer.json`; `tests/bootstrap.php` too), so sites install nothing extra and another package that requires the SDK itself can't clash with it. `lib/supertext-sdk/COMMIT` names the SDK revision (currently 0.3.0). The SDK provides the API client and the API key check (`Client::checkApiKey()`, `Protocol::apiKeyFingerprint()`); version reports and the ping are Supertext Plugin Health's (see below). Everything that talks to the API is in `…\Sdk\V1` (`Client`, `Languages`, `Protocol`, `ApiKeyCheck`, …); only `…\Sdk\Supertext::SDK_VERSION` and the HTTP layer (`…\Sdk\Http`) are version-neutral. The vendor script copies the whole `sdk/php/src` tree and rewrites `Supertext\Sdk\` (sub-namespaces included).
+The protocol above, the retries, the language list and the `data-st-id` document come from the official Supertext PHP SDK ([Supertext/Supertext-API-SDK-Guide](https://github.com/Supertext/Supertext-API-SDK-Guide)). The bundle ships a copy in `lib/supertext-sdk/` with its namespace changed from `Supertext\Sdk` to `Supertext\PimcoreTranslationBundle\Sdk` (Composer autoloads it from the bundle's `composer.json`; `tests/bootstrap.php` too), so sites install nothing extra and another package that requires the SDK itself can't clash with it. `lib/supertext-sdk/COMMIT` names the SDK revision (currently 0.8.3). The SDK provides the API client and the API key check (`Client::checkApiKey()`, `Protocol::apiKeyFingerprint()`); version reports and the ping are Supertext Plugin Health's (see below). Everything that talks to the API is in `…\Sdk\V1` (`Client`, `Languages`, `Protocol`, `ApiKeyCheck`, …); only `…\Sdk\Supertext::SDK_VERSION` and the HTTP layer (`…\Sdk\Http`) are version-neutral. The vendor script copies the whole `sdk/php/src` tree and rewrites `Supertext\Sdk\` (sub-namespaces included).
 
 - Never edit `lib/supertext-sdk/`. Fix the SDK in its repository, then run `scripts/vendor-sdk.sh [ref]` (default `main`; `SDK_DIR=/path/to/clone` uses a local clone) and the tests.
 - `src/Api/SupertextClient.php` keeps the bundle's interface (`translateDocument`, `translateSegments`, `validateApiKey`, transport callable) and turns every SDK error code into a `SupertextException` with a `key` (`KEYS`) and `params`. A new SDK error code needs a key there and `supertext.error.<key>` in all four `translations/studio.*.yaml`.
@@ -223,7 +223,7 @@ STUDIO_URL=http://127.0.0.1:8081 DEMO_CONTAINER=demo-live EDITOR_EMAIL=… EDITO
 
 ## Demo (Railway)
 
-The public demo is a container built from `demo/Dockerfile`: PHP 8.4 with Apache, Pimcore 2026 with Pimcore Studio and this bundle, the languages English (`en`, default), German, French and Italian (Switzerland: `de_CH`, `fr_CH`, `it_CH`, formal), two sample pages and a sample article object. It runs on Railway in the `supertext-cms-demos` project, service `Pimcore`, region EU West (Amsterdam): <https://pimcore-production-56d2.up.railway.app/> (Studio: `/pimcore-studio/`). Data lives in a `pimcore` database on the project's MySQL service; the search index in the service `Pimcore-OpenSearch` (OpenSearch 2, security plugin off, private network only).
+The public demo is a container built from `demo/Dockerfile`: PHP 8.5 with Apache, Pimcore 2026 with Pimcore Studio and this bundle, the languages English (`en`, default), German, French and Italian (Switzerland: `de_CH`, `fr_CH`, `it_CH`, formal), two sample pages and a sample article object. It runs on Railway in the `supertext-cms-demos` project, service `Pimcore`, region EU West (Amsterdam): <https://pimcore-production-56d2.up.railway.app/> (Studio: `/pimcore-studio/`). Data lives in a `pimcore` database on the project's MySQL service; the search index in the service `Pimcore-OpenSearch` (OpenSearch 2, security plugin off, private network only).
 
 **Deploys:** Railway builds `main` of this repository (`railway.json` points it at `demo/Dockerfile`).
 
@@ -231,7 +231,7 @@ The public demo is a container built from `demo/Dockerfile`: PHP 8.4 with Apache
 
 | Path | Purpose |
 | --- | --- |
-| `Dockerfile` | PHP 8.4 + Apache (document root `demo/project/public`, `/.well-known/mercure` proxied to the Mercure hub), PHP extensions, the Mercure hub binary, the bundle copied to `demo/module`, Composer install of `demo/project` |
+| `Dockerfile` | PHP 8.5 + Apache (document root `demo/project/public`, `/.well-known/mercure` proxied to the Mercure hub), PHP extensions, the Mercure hub binary, the bundle copied to `demo/module`, Composer install of `demo/project` |
 | `docker/entrypoint.sh` | Every start, see below |
 | `docker/apache.conf` | The virtual host |
 | `router.php` | Router for PHP's built-in server (local development) |
